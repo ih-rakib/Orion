@@ -10,8 +10,8 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const UPSTREAM_URL = "https://api.hcnsec.cn/v1/chat/completions";
-const UPSTREAM_MODEL = "auto";
+const UPSTREAM_URL = "https://api.synterolink.com/v1/chat/completions";
+const UPSTREAM_MODEL = "gpt-5.4-mini";
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
 const MAX_QUESTION_LENGTH = 1000;
@@ -118,7 +118,7 @@ export async function POST(request: Request) {
     return errorJson("That question is too long. Please shorten it.", 400);
   }
 
-  const apiKey = process.env.HCNSEC_API_KEY;
+  const apiKey = process.env.SYNTEROLINK_API_KEY;
   if (!apiKey) {
     return errorJson("Ask the Universe is not configured yet.", 503);
   }
