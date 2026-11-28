@@ -10,8 +10,83 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const UPSTREAM_URL = "https://api.synterolink.com/v1/chat/completions";
-const UPSTREAM_MODEL = "gpt-5.4-mini";
+type Provider = {
+  name: string;
+  url: string;
+  model: string;
+  apiKey: string;
+};
+
+const PROVIDER_TIMEOUT_MS = 12_000;
+
+function availableProviders(): Provider[] {
+  const providers: Provider[] = [];
+  const hcnsecKey = process.env.HCNSEC_API_KEY;
+  if (hcnsecKey) {
+    providers.push({
+      name: "HCNSEC",
+      url: "https://api.hcnsec.cn/v1/chat/completions",
+      model: "auto",
+      apiKey: hcnsecKey,
+    });
+  }
+  const synterolinkKey = process.env.SYNTEROLINK_API_KEY;
+  if (synterolinkKey) {
+    providers.push({
+      name: "Synterolink GPT",
+      url: "https://api.synterolink.com/v1/chat/completions",
+      model: "gpt-5.5",
+      apiKey: synterolinkKey,
+    });
+    providers.push({
+      name: "Synterolink Claude",
+      url: "https://api.synterolink.com/v1/chat/completions",
+      model: "claude-opus-4-7",
+      apiKey: synterolinkKey,
+    });
+  }
+  return providers;
+}
+
+async function askProvider(
+  provider: Provider,
+  systemContent: string,
+  question: string,
+): Promise<string | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), PROVIDER_TIMEOUT_MS);
+  try {
+    const response = await fetch(provider.url, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${provider.apiKey}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model: provider.model,
+        messages: [
+          { role: "system", content: systemContent },
+          { role: "user", content: question },
+        ],
+        temperature: 0.4,
+        max_tokens: 260,
+      }),
+      signal: controller.signal,
+    });
+    if (!response.ok) return null;
+    const data = (await response.json().catch(() => null)) as
+      | { choices?: Array<{ message?: { content?: unknown } }> }
+      | null;
+    const answer = data?.choices?.[0]?.message?.content;
+    return typeof answer === "string" && answer.trim().length > 0
+      ? answer.trim()
+      : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
 const MAX_QUESTION_LENGTH = 1000;
@@ -118,58 +193,22 @@ export async function POST(request: Request) {
     return errorJson("That question is too long. Please shorten it.", 400);
   }
 
-  const apiKey = process.env.SYNTEROLINK_API_KEY;
-  if (!apiKey) {
+  const providers = availableProviders();
+  if (providers.length === 0) {
     return errorJson("Ask the Universe is not configured yet.", 503);
   }
 
   const liveContext = await buildLiveContext();
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15_000);
+  const systemContent =
+    "You are Ask the Universe, Orion's concise space and Earth-science assistant. Answer only space, astronomy, Earth-science, ISS, launch, and earthquake questions. Ground answers in the live context when it is relevant. Keep the answer under 150 words. If the live context is missing, stale, or does not contain the needed fact, say that plainly instead of guessing. If the question is outside space/Earth science, politely redirect to those topics.\n\nLive context:\n" +
+    liveContext;
 
-  try {
-    const response = await fetch(UPSTREAM_URL, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        model: UPSTREAM_MODEL,
-        messages: [
-          {
-            role: "system",
-            content:
-              "You are Ask the Universe, Orion's concise space and Earth-science assistant. Answer only space, astronomy, Earth-science, ISS, launch, and earthquake questions. Ground answers in the live context when it is relevant. Keep the answer under 150 words. If the live context is missing, stale, or does not contain the needed fact, say that plainly instead of guessing. If the question is outside space/Earth science, politely redirect to those topics.\n\nLive context:\n" +
-              liveContext,
-          },
-          { role: "user", content: trimmedQuestion },
-        ],
-        temperature: 0.4,
-        max_tokens: 260,
-      }),
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      return errorJson("The answer service is unavailable right now. Please try again.", 502);
+  for (const provider of providers) {
+    const answer = await askProvider(provider, systemContent, trimmedQuestion);
+    if (answer) {
+      return NextResponse.json({ answer });
     }
-
-    const data = (await response.json().catch(() => null)) as
-      | { choices?: Array<{ message?: { content?: unknown } }> }
-      | null;
-    const answer = data?.choices?.[0]?.message?.content;
-    if (typeof answer !== "string" || answer.trim().length === 0) {
-      return errorJson("The answer service returned an empty answer. Please try again.", 502);
-    }
-
-    return NextResponse.json({ answer: answer.trim() });
-  } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") {
-      return errorJson("The answer service took too long. Please try again.", 504);
-    }
-    return errorJson("The answer service could not be reached. Please try again.", 502);
-  } finally {
-    clearTimeout(timeout);
   }
+
+  return errorJson("The answer service is unavailable right now. Please try again.", 502);
 }
