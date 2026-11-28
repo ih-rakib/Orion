@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskUniverseChat } from "@/components/ask-universe-chat";
 import { EyeOnEarth } from "@/components/eye-on-earth";
 import { MobileMenu } from "@/components/mobile-menu";
 
@@ -55,6 +56,7 @@ export default function EarthPage() {
           </p>
         </div>
         <EyeOnEarth />
+        <AskUniverseChat />
       </section>
 
       <footer className="site-footer">
