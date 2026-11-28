@@ -1,0 +1,600 @@
+/* Eye on Earth: live globe, data panels, and Ask the Universe chat */
+
+.earth-hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 54px 30px 34px;
+}
+
+.earth-hero h1 {
+  font-size: clamp(56px, 8vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -5px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.earth-hero h1 span {
+  color: var(--purple);
+}
+
+.earth-hero > p:not(.eyebrow) {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.earth-hero-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.earth-hero-stats div {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-width: 132px;
+  background: rgba(17, 23, 41, 0.55);
+}
+
+.earth-hero-stats strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.earth-hero-stats span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.earth-content {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 8px 30px 72px;
+}
+
+.earth-content-heading {
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+
+.earth-content-heading h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -1.6px;
+  font-weight: 500;
+  margin: 6px 0 8px;
+}
+
+.earth-content-heading p:not(.eyebrow) {
+  color: var(--muted);
+  margin: 0;
+}
+
+.earth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.earth-stage {
+  position: relative;
+  height: 640px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #070a15;
+}
+
+.earth-stage canvas {
+  display: block;
+}
+
+.earth-stage-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 5;
+  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 11, 22, 0.74);
+  color: #aeb8d4;
+  font-size: 10px;
+  padding: 7px 10px;
+}
+
+.earth-fallback {
+  padding: 24px;
+  color: var(--muted);
+}
+
+.earth-iss-chip {
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: #8fe0c1;
+  color: #06251b;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 7px;
+  box-shadow: 0 0 18px rgba(143, 224, 193, 0.45);
+}
+
+.earth-disclaimer {
+  color: #717d98;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 12px 0 0;
+}
+
+.earth-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.earth-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.earth-summary-grid div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 23, 41, 0.72);
+  padding: 12px;
+}
+
+.earth-summary-grid strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.earth-summary-grid span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.earth-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(17, 23, 41, 0.72);
+  padding: 16px;
+}
+
+.earth-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.earth-card-heading h3 {
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.6px;
+  font-weight: 500;
+  margin: 4px 0 0;
+}
+
+.earth-layer-meta {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.earth-status {
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  padding: 3px 7px;
+}
+
+.earth-status-ready {
+  color: #8fe0c1;
+  border-color: rgba(143, 224, 193, 0.45);
+}
+
+.earth-status-loading {
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.earth-status-error {
+  color: #ff9ba9;
+  border-color: rgba(255, 155, 169, 0.5);
+}
+
+.earth-muted {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.earth-layer-error {
+  color: #ffb3c0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.earth-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+.earth-facts dt {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.earth-facts dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+}
+
+.earth-quake-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.earth-quake-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0d1326;
+  color: var(--text);
+  padding: 9px 10px;
+  cursor: pointer;
+}
+
+.earth-quake-list button:hover,
+.earth-quake-list button.is-selected {
+  border-color: rgba(169, 155, 255, 0.65);
+  background: #171d32;
+}
+
+.earth-quake-list button span {
+  color: #facc15;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.earth-quake-list button strong {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.earth-selected-quake {
+  border-left: 2px solid var(--purple);
+  margin-top: 14px;
+  padding-left: 12px;
+}
+
+.earth-selected-quake h4 {
+  margin: 4px 0 6px;
+  font-size: 16px;
+}
+
+.earth-selected-quake p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.earth-selected-quake a {
+  color: #c3baff;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.earth-launch-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.earth-launch-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.earth-launch-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.earth-launch-list strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.earth-launch-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.earth-launch-list em {
+  color: #8fe0c1;
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ask-universe {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(28, 32, 64, 0.72), rgba(13, 19, 38, 0.9));
+  padding: 20px;
+}
+
+.ask-universe-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+}
+
+.ask-universe-heading h2 {
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -1.3px;
+  font-weight: 500;
+  margin: 6px 0 0;
+}
+
+.ask-universe-heading > p {
+  max-width: 430px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.ask-chat {
+  display: grid;
+  gap: 10px;
+  max-height: 460px;
+  overflow: auto;
+  margin-top: 18px;
+  padding-right: 4px;
+}
+
+.ask-message {
+  max-width: 82%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d1326;
+  padding: 10px 12px;
+}
+
+.ask-message span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.ask-message p {
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+}
+
+.ask-message-user {
+  justify-self: end;
+  border-color: #3a4370;
+  background: #1b2140;
+}
+
+.ask-message-error {
+  border-color: rgba(255, 155, 169, 0.45);
+  background: rgba(80, 24, 38, 0.35);
+}
+
+.ask-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 18px;
+}
+
+.ask-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  animation: ask-pulse 1s ease-in-out infinite;
+}
+
+.ask-typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ask-typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ask-pulse {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.ask-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ask-suggestions button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(8, 11, 22, 0.55);
+  color: #d4daea;
+  font-size: 12px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+
+.ask-suggestions button:hover:not(:disabled) {
+  border-color: rgba(169, 155, 255, 0.65);
+  color: #fff;
+}
+
+.ask-suggestions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ask-form {
+  margin-top: 14px;
+}
+
+.ask-form label {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.ask-form > div {
+  display: flex;
+  gap: 10px;
+}
+
+.ask-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #080b16;
+  color: var(--text);
+  padding: 12px;
+}
+
+.ask-form button {
+  border: 0;
+  border-radius: 6px;
+  background: #c1b7ff;
+  color: #0a0b19;
+  font-weight: 800;
+  padding: 0 20px;
+  cursor: pointer;
+}
+
+.ask-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-typing i {
+    animation: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .earth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .earth-stage {
+    height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .earth-hero {
+    padding: 34px 18px 26px;
+  }
+
+  .earth-hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .earth-content {
+    padding: 4px 18px 56px;
+  }
+
+  .earth-stage {
+    height: 430px;
+  }
+
+  .earth-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .earth-card-heading {
+    flex-direction: column;
+  }
+
+  .earth-layer-meta {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .earth-launch-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ask-universe {
+    padding: 16px;
+  }
+
+  .ask-universe-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ask-message {
+    max-width: 100%;
+  }
+
+  .ask-form > div {
+    flex-direction: column;
+  }
+
+  .ask-form button {
+    min-height: 46px;
+  }
+}
