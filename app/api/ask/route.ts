@@ -21,6 +21,33 @@ const PROVIDER_TIMEOUT_MS = 12_000;
 
 function availableProviders(): Provider[] {
   const providers: Provider[] = [];
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (geminiKey) {
+    providers.push({
+      name: "Gemini",
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      model: "gemini-2.5-flash",
+      apiKey: geminiKey,
+    });
+  }
+  const groqKey = process.env.GROQ_API_KEY;
+  if (groqKey) {
+    providers.push({
+      name: "Groq",
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      model: "llama-3.3-70b-versatile",
+      apiKey: groqKey,
+    });
+  }
+  const openRouterKey = process.env.OPENROUTER_API_KEY;
+  if (openRouterKey) {
+    providers.push({
+      name: "OpenRouter",
+      url: "https://openrouter.ai/api/v1/chat/completions",
+      model: "openrouter/free",
+      apiKey: openRouterKey,
+    });
+  }
   const hcnsecKey = process.env.HCNSEC_API_KEY;
   if (hcnsecKey) {
     providers.push({
