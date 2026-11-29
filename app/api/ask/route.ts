@@ -81,11 +81,34 @@ async function askProvider(
       return null;
     }
     const data = (await response.json().catch(() => null)) as
-      | { choices?: Array<{ message?: { content?: unknown } }> }
+      | {
+          choices?: Array<{
+            message?: { content?: unknown };
+            text?: unknown;
+          }>;
+        }
       | null;
-    const answer = data?.choices?.[0]?.message?.content;
-    if (typeof answer !== "string" || answer.trim().length === 0) {
-      console.error(`[ask] ${provider.name} returned no answer text`);
+    const choice = data?.choices?.[0];
+    const content = choice?.message?.content;
+    let answer = "";
+    if (typeof content === "string") {
+      answer = content;
+    } else if (Array.isArray(content)) {
+      answer = content
+        .map((part) =>
+          part && typeof part === "object" && "text" in part
+            ? String((part as { text?: unknown }).text ?? "")
+            : "",
+        )
+        .join("");
+    } else if (typeof choice?.text === "string") {
+      answer = choice.text;
+    }
+    if (answer.trim().length === 0) {
+      const shape = data
+        ? `keys=${Object.keys(data).join(",")} choiceKeys=${choice ? Object.keys(choice).join(",") : "none"}`
+        : "unparseable body";
+      console.error(`[ask] ${provider.name} returned no answer text (${shape})`);
       return null;
     }
     return answer.trim();
