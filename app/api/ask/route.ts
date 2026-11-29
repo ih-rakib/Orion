@@ -26,7 +26,13 @@ function availableProviders(): Provider[] {
     providers.push({
       name: "Gemini",
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash",
+      apiKey: geminiKey,
+    });
+    providers.push({
+      name: "Gemini Lite",
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      model: "gemini-3.5-flash-lite",
       apiKey: geminiKey,
     });
   }
@@ -35,7 +41,13 @@ function availableProviders(): Provider[] {
     providers.push({
       name: "Groq",
       url: "https://api.groq.com/openai/v1/chat/completions",
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
+      apiKey: groqKey,
+    });
+    providers.push({
+      name: "Groq Small",
+      url: "https://api.groq.com/openai/v1/chat/completions",
+      model: "openai/gpt-oss-20b",
       apiKey: groqKey,
     });
   }
