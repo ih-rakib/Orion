@@ -28,8 +28,14 @@ const visualKinds: Record<string, VisualKind> = {
   "true-size-of-countries": "truesize",
 };
 
+const livePreviewUrls: Record<string, string> = {
+  // God's Eye View has no official hosted app yet; its official site is the
+  // live preview/waitlist page, while GitHub remains only a source link.
+  "gods-eye-view": "https://godseyeview.ai/",
+};
+
 const captions: Record<VisualKind, string> = {
-  signals: "Live public signals gathered onto one explorable globe.",
+  signals: "Official preview of the live globe — the hosted version is on waitlist, and the open-source app runs locally.",
   radio: "A planet-sized radio dial — every dot is a place broadcasting now.",
   satellite: "Earth from orbit, refreshed as weather satellites sweep past.",
   wind: "Forecast wind drawn as moving streams across the planet.",
@@ -292,6 +298,7 @@ export function InterestingVisual({
   compact?: boolean;
 }) {
   const kind = visualKinds[slug] ?? "signals";
+  const previewUrl = livePreviewUrls[slug] ?? liveUrl;
 
   if (compact) {
     return (
@@ -311,9 +318,9 @@ export function InterestingVisual({
         <div className="interesting-visual-chips" aria-hidden="true">
           {chips[kind].map((chip) => <span key={chip}>{chip}</span>)}
         </div>
-        {liveUrl ? (
-          <a className="button-primary interesting-visual-live" href={liveUrl} target="_blank" rel="noopener noreferrer">
-            Open the live tool <span aria-hidden="true">↗</span>
+        {previewUrl ? (
+          <a className="button-primary interesting-visual-live" href={previewUrl} target="_blank" rel="noopener noreferrer">
+            Open live preview <span aria-hidden="true">↗</span>
           </a>
         ) : null}
       </div>
