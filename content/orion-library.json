@@ -53,7 +53,8 @@
       "related": [
         "black-holes",
         "orion-nebula",
-        "earth"
+        "earth",
+        "stellarium-web"
       ],
       "accent": "violet",
       "symbol": "✳",
@@ -294,7 +295,8 @@
       "related": [
         "earth",
         "pluto",
-        "exoplanets"
+        "exoplanets",
+        "solar-system-scope"
       ],
       "accent": "rose",
       "symbol": "♂",
@@ -433,7 +435,8 @@
         "earth",
         "oceans",
         "pluto",
-        "moon-landing"
+        "moon-landing",
+        "solar-system-scope"
       ],
       "accent": "blue",
       "symbol": "☾",
@@ -542,7 +545,10 @@
         "zoom-earth",
         "windy",
         "stuff-in-space",
-        "earth-nullschool"
+        "earth-nullschool",
+        "nasa-eyes",
+        "lightningmaps",
+        "true-size-of-countries"
       ],
       "accent": "teal",
       "symbol": "◎",
@@ -764,7 +770,8 @@
         "dinosaurs",
         "moon",
         "windy",
-        "earth-nullschool"
+        "earth-nullschool",
+        "global-fishing-watch"
       ],
       "accent": "blue",
       "symbol": "≈",
@@ -954,7 +961,8 @@
         "orion-nebula",
         "supernovae",
         "milky-way",
-        "gravity"
+        "gravity",
+        "stellarium-web"
       ],
       "accent": "amber",
       "symbol": "✧",
@@ -1131,7 +1139,9 @@
         "artificial-intelligence",
         "coast-redwood",
         "cherry-blossom",
-        "zoom-earth"
+        "zoom-earth",
+        "lightningmaps",
+        "global-fishing-watch"
       ],
       "accent": "teal",
       "symbol": "≈",
@@ -1358,7 +1368,8 @@
         "mathematics",
         "evolution",
         "language",
-        "bonsai"
+        "bonsai",
+        "true-size-of-countries"
       ],
       "accent": "amber",
       "symbol": "⌁",
@@ -1725,7 +1736,8 @@
         "artificial-intelligence",
         "earth",
         "radio-garden",
-        "stuff-in-space"
+        "stuff-in-space",
+        "nasa-eyes"
       ],
       "accent": "blue",
       "symbol": "◈",
@@ -1854,7 +1866,8 @@
       ],
       "related": [
         "earth",
-        "gods-eye-view"
+        "gods-eye-view",
+        "nasa-eyes"
       ],
       "accent": "violet",
       "symbol": "⌖",
@@ -1934,6 +1947,185 @@
       ],
       "editorialStatus": "published",
       "lastReviewedAt": "2026-11-12"
+    },
+    {
+      "slug": "nasa-eyes",
+      "title": "NASA Eyes",
+      "category": "Interesting",
+      "eyebrow": "NASA's 3D windows on Earth and space",
+      "summary": "Fly with NASA missions in 3D — Earth satellites, solar-system spacecraft, asteroids, exoplanets and live Deep Space Network contacts.",
+      "description": "NASA Eyes is a suite of browser-based 3D visualizations built from real NASA data and imagery. Eyes on the Earth follows Earth-science missions and planetary vital signs, Eyes on the Solar System lets you ride along with spacecraft across a century of missions, and DSN Now shows which spacecraft are communicating with Earth right now.",
+      "facts": [
+        "NASA's Eyes is a suite of 3D visualization applications that run inside a regular web browser, using real NASA data and imagery.",
+        "Eyes on the Earth flies with NASA Earth-science missions in real time and monitors vital signs such as carbon dioxide, ozone and sea level; it can also ride along with the International Space Station as the Sun rises and sets 16 times a day.",
+        "Eyes on the Solar System can fast-forward or rewind from 1950 to 2050 and follow over 150 NASA missions, while DSN Now updates every five seconds with real-time Deep Space Network contact data."
+      ],
+      "related": [
+        "earth",
+        "gods-eye-view",
+        "stuff-in-space"
+      ],
+      "accent": "blue",
+      "symbol": "◎",
+      "sources": [
+        {
+          "title": "Eyes",
+          "publisher": "NASA Science",
+          "url": "https://eyes.nasa.gov/eyes-on-the-earth.html"
+        }
+      ],
+      "editorialStatus": "published",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "slug": "stellarium-web",
+      "title": "Stellarium Web",
+      "category": "Interesting",
+      "eyebrow": "A planetarium in your browser",
+      "summary": "See the night sky from your place, search planets and stars, and check when they rise and set — no account needed.",
+      "description": "Stellarium Web turns a browser tab into a planetarium. Set a location and it draws the sky overhead with stars, planets, constellations and deep-sky objects; tap or search an object to see details such as magnitude, distance, coordinates and rise and set times. It is the web version of the open-source Stellarium planetarium.",
+      "facts": [
+        "Stellarium Web shows a realistic, live map of the night sky from your location, with planets, stars and constellations you can tap for details.",
+        "Searching a planet, star or constellation can show its magnitude, distance, position and rise and set times for the chosen place.",
+        "The website is free with no paywall and works without an account; its engine is open source and draws on the Gaia database of more than a billion stars."
+      ],
+      "related": [
+        "stars",
+        "milky-way"
+      ],
+      "accent": "violet",
+      "symbol": "✦",
+      "sources": [
+        {
+          "title": "Stellarium Web Online Star Map",
+          "publisher": "stellarium-web.org",
+          "url": "https://stellarium-web.org/"
+        },
+        {
+          "title": "Stellarium Web: free online planetarium in your browser",
+          "publisher": "AiCoN",
+          "url": "https://aicon-hub.github.io/posts/stellarium-web-free-online-planetarium-night-sky-guide.html"
+        }
+      ],
+      "editorialStatus": "published",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "slug": "lightningmaps",
+      "title": "LightningMaps",
+      "category": "Interesting",
+      "eyebrow": "Lightning, as it strikes",
+      "summary": "Watch lightning strikes appear on a world map in near real time, detected by a community network of receivers.",
+      "description": "LightningMaps is a community lightning map built on Blitzortung data. Open the real-time map during storm season and new strikes blink onto the globe as the volunteer detection network locates them, with regional views and statistics for digging deeper.",
+      "facts": [
+        "LightningMaps.org describes itself as a community project with free lightning maps and apps.",
+        "Its Real Time Lightning Map shows strikes with a delay readout measured in seconds, alongside regional map views for Europe, Oceania and America.",
+        "The lightning data is credited to LightningMaps.org and Blitzortung.org contributors under CC-BY-SA 4.0."
+      ],
+      "related": [
+        "earth",
+        "climate-change"
+      ],
+      "accent": "amber",
+      "symbol": "↯",
+      "sources": [
+        {
+          "title": "Real Time Lightning Map",
+          "publisher": "LightningMaps.org",
+          "url": "https://www.lightningmaps.org/?f&lang=dk"
+        }
+      ],
+      "editorialStatus": "published",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "slug": "solar-system-scope",
+      "title": "Solar System Scope",
+      "category": "Interesting",
+      "eyebrow": "The Solar System, live in 3D",
+      "summary": "Explore planets, dwarf planets, moons, stars and constellations in a real-time 3D model with facts for each object.",
+      "description": "Solar System Scope is a 3D model of the Solar System, night sky and outer space that shows objects in real-time positions with explanatory facts. It has kept a free version since 2011; the browser model is made for desktop WebGL, with mobile apps for phones.",
+      "facts": [
+        "Solar System Scope models the Solar System, night sky and outer space in real time, with accurate object positions and facts about the objects.",
+        "It has had a free version since its beginning in 2011, and the project says it intends to keep a free version available.",
+        "The online version runs directly in the browser on desktop computers with WebGL enabled, while the mobile version is free with optional in-app purchases."
+      ],
+      "related": [
+        "moon",
+        "mars"
+      ],
+      "accent": "teal",
+      "symbol": "☉",
+      "sources": [
+        {
+          "title": "Solar System Scope - Online Model of Solar System and Night Sky",
+          "publisher": "Solar System Scope",
+          "url": "https://wew.solarsystemscope.com/"
+        }
+      ],
+      "editorialStatus": "published",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "slug": "global-fishing-watch",
+      "title": "Global Fishing Watch",
+      "category": "Interesting",
+      "eyebrow": "Human activity at sea, mapped",
+      "summary": "Satellites and machine learning reveal where fishing fleets and other vessels actually operate across the world ocean.",
+      "description": "Global Fishing Watch is an open-access map of vessel-based human activity at sea. It merges satellite vessel-tracking data with machine-learning models to show apparent fishing activity, vessel presence, encounters and night-light detections — including activity that public tracking alone can miss.",
+      "facts": [
+        "The Global Fishing Watch map is an open-access online platform for visualization and analysis of vessel-based human activity at sea, powered by satellite technology and machine learning.",
+        "Anyone with an internet connection can access the map to monitor global fishing activity from 2012 to the present for over 100,000 commercial fishing vessels.",
+        "Its apparent fishing activity is estimated from AIS and vessel-monitoring-system transmissions, with a model that classifies vessel positions as fishing or not fishing."
+      ],
+      "related": [
+        "oceans",
+        "climate-change"
+      ],
+      "accent": "blue",
+      "symbol": "⚓",
+      "sources": [
+        {
+          "title": "Global Fishing Watch Map",
+          "publisher": "Global Fishing Watch",
+          "url": "https://globalfishingwatch.org/map"
+        },
+        {
+          "title": "Downloadable Fishing Effort Data",
+          "publisher": "Global Fishing Watch",
+          "url": "https://globalfishingwatch.org/dataset-and-code-fishing-activity/"
+        }
+      ],
+      "editorialStatus": "published",
+      "lastReviewedAt": "2026-11-29"
+    },
+    {
+      "slug": "true-size-of-countries",
+      "title": "True Size of Countries",
+      "category": "Interesting",
+      "eyebrow": "Drag a country, break the map",
+      "summary": "Pick up Greenland, Brazil or Russia and drag it across the map to see how Mercator projection stretches country sizes.",
+      "description": "True Size of Countries lets you drag country outlines across a Mercator map and watch their drawn size change with latitude. Each outline is rotated on the globe first, so its real shape and area stay fixed; only then is it projected onto the flat map, exposing how much the map itself stretches it.",
+      "facts": [
+        "The page lets you pick a country, drag it across the map and watch it change size as Mercator stretching changes with latitude.",
+        "Each outline is turned on the globe by a rigid rotation, so its real shape and area never change before it is projected with the same formula as the map underneath.",
+        "The outlines are Natural Earth's public-domain country polygons, with 242 outlines whose areas are computed on a sphere."
+      ],
+      "related": [
+        "earth",
+        "ancient-civilizations"
+      ],
+      "accent": "rose",
+      "symbol": "▦",
+      "sources": [
+        {
+          "title": "True Size of Countries — Drag and Compare",
+          "publisher": "labs.llc",
+          "url": "https://labs.llc/truesize/"
+        }
+      ],
+      "editorialStatus": "published",
+      "lastReviewedAt": "2026-11-29"
     }
   ]
 }

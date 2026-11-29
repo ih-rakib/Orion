@@ -18,6 +18,8 @@ const positions:Record<string,Point>={
   "cherry-blossom":{x:320,y:600},"gods-eye-view":{x:935,y:445},
   "radio-garden":{x:60,y:90},"zoom-earth":{x:950,y:90},windy:{x:45,y:365},
   "stuff-in-space":{x:960,y:180},"earth-nullschool":{x:950,y:570},websdr:{x:60,y:180},
+  "nasa-eyes":{x:880,y:285},"stellarium-web":{x:150,y:120},lightningmaps:{x:120,y:330},
+  "solar-system-scope":{x:640,y:95},"global-fishing-watch":{x:880,y:615},"true-size-of-countries":{x:520,y:625},
 };
 const categoryColors:Record<OrionCategory,string>={
   "Cosmos":"#a99bff","Solar System":"#83b8ff","Earth":"#78dfd0","Life":"#e9c27c",
@@ -96,6 +98,19 @@ const relationshipNotes:Record<string,string>={
   "earth-nullschool|oceans":"Earth Nullschool draws ocean currents and sea temperatures as moving streams.",
   "earth|stuff-in-space":"Stuff in Space maps the thousands of satellites and debris fragments orbiting Earth right now.",
   "gods-eye-view|stuff-in-space":"Both track what is above us live — God's Eye View on its globe, Stuff in Space as a 3D map of everything in orbit.",
+  "earth|nasa-eyes":"NASA Eyes turns Earth-observing missions into a 3D view of the planet's changing vital signs.",
+  "gods-eye-view|nasa-eyes":"Both make live orbital and planetary data explorable — God's Eye View from public signals, NASA Eyes from mission data.",
+  "nasa-eyes|stuff-in-space":"NASA Eyes follows spacecraft through the Solar System, while Stuff in Space maps the crowded traffic of Earth orbit.",
+  "milky-way|stellarium-web":"Stellarium Web draws the Milky Way's stars and constellations as they appear from a chosen place on Earth.",
+  "stars|stellarium-web":"Stellarium Web identifies stars and planets in the sky and reports their brightness, distance and rise and set times.",
+  "climate-change|lightningmaps":"Lightning is part of the storm systems whose patterns shift with a warming climate, and live maps make that activity visible.",
+  "earth|lightningmaps":"LightningMaps plots electrical storms across Earth in near real time, using a community detection network.",
+  "mars|solar-system-scope":"Solar System Scope places Mars in a real-time 3D model of the Solar System, with facts for each world.",
+  "moon|solar-system-scope":"Solar System Scope shows the Moon's place in the moving Solar System alongside the planets and stars.",
+  "climate-change|global-fishing-watch":"Fishing pressure and ocean change are linked: Global Fishing Watch maps where fleets operate as seas warm and ecosystems shift.",
+  "global-fishing-watch|oceans":"Global Fishing Watch reveals human activity across the oceans, from fishing effort to vessel encounters and night-light detections.",
+  "ancient-civilizations|true-size-of-countries":"Maps shaped how civilizations pictured the world; True Size of Countries shows how one familiar projection distorts that picture.",
+  "earth|true-size-of-countries":"True Size of Countries uses Earth's globe geometry to expose how flat Mercator maps stretch land near the poles.",
 };
 function explain(a:string,b:string){
   return relationshipNotes[pairKey(a,b)]??`These subjects are linked in Orion’s topic map. Explore both guides to investigate their shared concepts and evidence.`;
