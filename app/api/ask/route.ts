@@ -73,15 +73,26 @@ async function askProvider(
       }),
       signal: controller.signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      const detail = (await response.text().catch(() => "")).slice(0, 200);
+      console.error(
+        `[ask] ${provider.name} failed: HTTP ${response.status} ${detail}`,
+      );
+      return null;
+    }
     const data = (await response.json().catch(() => null)) as
       | { choices?: Array<{ message?: { content?: unknown } }> }
       | null;
     const answer = data?.choices?.[0]?.message?.content;
-    return typeof answer === "string" && answer.trim().length > 0
-      ? answer.trim()
-      : null;
-  } catch {
+    if (typeof answer !== "string" || answer.trim().length === 0) {
+      console.error(`[ask] ${provider.name} returned no answer text`);
+      return null;
+    }
+    return answer.trim();
+  } catch (error) {
+    console.error(
+      `[ask] ${provider.name} request error: ${error instanceof Error ? error.message : "unknown"}`,
+    );
     return null;
   } finally {
     clearTimeout(timeout);
