@@ -32,7 +32,7 @@ const ISS_URL = "https://api.wheretheiss.at/v1/satellites/25544";
 const USGS_ALL_DAY_URL =
   "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
 const LAUNCHES_URL =
-  "https://ll.thespacedevs.com/2.2.0/launches/upcoming/?limit=8&mode=list";
+  "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=8&mode=list";
 
 // Three.js SphereGeometry maps the equirectangular texture so that
 // longitude 0 sits on +X and 90°E sits on −Z. The conversion below therefore
